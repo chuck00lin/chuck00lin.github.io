@@ -135,6 +135,11 @@ ol, ul { padding: 0; list-style: none; }
   font-size: clamp(2rem, 4.4vw, 4rem); font-weight: 650; letter-spacing: -.03em; line-height: 1.05; text-wrap: balance;
 }
 .hero-copy .sub { margin-top: 18px; color: var(--text-2); font-size: clamp(1rem, 1.3vw, 1.2rem); text-wrap: balance; }
+/* who this is, in plain HTML so crawlers and no-JS readers get it from the first screen */
+.hero-copy .hero-intro {
+  margin: 14px auto 0; max-width: 62ch; color: var(--muted);
+  font-size: clamp(.86rem, 1vw, .98rem); line-height: 1.5; text-wrap: pretty;
+}
 .hero-copy-b { opacity: 0; margin-top: 7vh; }
 
 /* capability orbit — concept adapted from Dominik Koch */
@@ -360,6 +365,9 @@ ol, ul { padding: 0; list-style: none; }
   transition: max-height .5s var(--ease), opacity .35s var(--ease), margin-top .5s var(--ease);
 }
 .step.active p { max-height: 8em; opacity: 1; margin-top: 10px; }
+/* the one long note (pest loop) gets its own ceiling; raising the shared one would make every
+   short note's close animation idle through empty height and the spine lag the step */
+.step.active p.note-long { max-height: 11em; }
 .step.active { opacity: 1; }
 .step.active h3 { color: var(--accent); }
 .step.active h3::before { color: var(--accent); opacity: 1; transform: scaleX(1); }
@@ -739,8 +747,11 @@ ol, ul { padding: 0; list-style: none; }
 .tcol .step { position: relative; }
 .tcol-flat::before { top: 4px; bottom: 4px; }
 
-#pest { height: 300vh; }
-@supports (height: 100svh) { #pest { height: 300svh; } }
+#pest { height: 400vh; }
+@supports (height: 100svh) { #pest { height: 400svh; } }
+.vis-device { display: grid; place-items: center; width: 100%; filter: none; }
+/* sized by the box's height as well as its width, so a short phone viewport cannot push it over the caption */
+.vis-device .placeholder-visual { width: min(100%, 560px); max-height: 100%; aspect-ratio: auto; height: min(100%, 420px); }
 .vis-wide { width: 100%; height: auto; max-height: 100%; object-fit: contain; border-radius: 18px; }
 .vis-loop { display: grid; place-items: center; }
 
@@ -990,10 +1001,12 @@ ol, ul { padding: 0; list-style: none; }
   .hero-copy { align-self: start; margin-top: clamp(24px, 5vh, 42px); padding-inline: 18px; }
   .hero-copy h1 { font-size: clamp(1.85rem, 9.4vw, 2.45rem); }
   .hero-copy .sub { margin-top: 12px; font-size: .92rem; line-height: 1.42; }
-  /* the orbit keeps orbiting on phones — it is the hero, not a tile grid */
+  .hero-copy .hero-intro { margin-top: 10px; font-size: .8rem; line-height: 1.42; }
+  /* the orbit keeps orbiting on phones — it is the hero, not a tile grid.
+     Height trimmed 2026-12-17 so its top edge clears the intro paragraph. */
   .hero-orbit {
     top: auto; bottom: 58px; left: 50%; width: calc(100% - 18px);
-    height: clamp(280px, 44vh, 380px); opacity: .96; transform: translateX(-50%);
+    height: clamp(220px, 34vh, 340px); opacity: .96; transform: translateX(-50%);
   }
   .hero-orbit::before { display: block; inset: 9% 2%; opacity: .5; }
   .hero-orbit-track { position: absolute; inset: 0; display: block; }
@@ -1043,6 +1056,8 @@ ol, ul { padding: 0; list-style: none; }
   .autonomy-copy .eyebrow, .chapter-text .eyebrow { margin-bottom: 6px; font-size: .8rem; }
   .steps { margin-top: 10px; gap: 6px; }
   .step h3 { font-size: .94rem; line-height: 1.18; }
+  /* longer notes (pest loop, 2026-12-17) must leave the visual a usable row on short phones */
+  .step.active p { margin-top: 6px; font-size: .76rem; line-height: 1.38; }
   .chapter-foot { margin-top: 10px; }
   .chapter-foot .cta { margin-top: 0; padding: 8px 13px; font-size: .82rem; }
   .visual-caption { margin-top: 4px; font-size: .66rem; }
@@ -1059,7 +1074,8 @@ ol, ul { padding: 0; list-style: none; }
   .hero-copy { margin-top: 20px; }
   .hero-copy .eyebrow { margin-bottom: 8px; font-size: .68rem; }
   .hero-copy .sub { margin-top: 9px; font-size: .84rem; line-height: 1.35; }
-  .hero-orbit { bottom: 44px; height: clamp(190px, 32vh, 240px); }
+  .hero-copy .hero-intro { margin-top: 7px; font-size: .74rem; line-height: 1.35; }
+  .hero-orbit { bottom: 30px; height: clamp(170px, 28vh, 220px); }
   .orbit-node { width: 54px; height: 54px; border-radius: 15px; }
   .orbit-thumb { width: 44px; height: 44px; }
   .scroll-hint { display: none; }

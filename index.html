@@ -3,10 +3,58 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>AI systems from the physical world — portfolio</title>
-<meta name="description" content="Research portfolio: autonomous UAV sensing, 3D reconstruction and organ-level plant phenotyping, high-resolution pest sensing, and cattle edge intelligence.">
+<title>Jing-Heng (Chuck) Lin | Robotics Perception &amp; 3D Vision Engineer</title>
+<meta name="description" content="Jing-Heng (Chuck) Lin, robotics perception and 3D vision engineer (PhD, National Taiwan University, 2026). Autonomous UAV with visual SLAM, 3D Gaussian Splatting reconstruction, and edge-AI systems deployed in the field.">
+<link rel="canonical" href="https://lalalachuck.com/">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://lalalachuck.com/">
+<meta property="og:site_name" content="Jing-Heng (Chuck) Lin">
+<meta property="og:title" content="Jing-Heng (Chuck) Lin | Robotics Perception &amp; 3D Vision Engineer">
+<meta property="og:description" content="Autonomous UAV with visual SLAM, 3D Gaussian Splatting reconstruction, and edge-AI systems deployed in the field. PhD, National Taiwan University, 2026.">
+<meta property="og:image" content="https://lalalachuck.com/media/og/og-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Jing-Heng (Chuck) Lin, Robotics Perception and 3D Vision Engineer, with a UAV flight rendered as video, SfM points and 3D Gaussian Splatting">
+<meta property="profile:first_name" content="Jing-Heng">
+<meta property="profile:last_name" content="Lin">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Jing-Heng (Chuck) Lin | Robotics Perception &amp; 3D Vision Engineer">
+<meta name="twitter:description" content="Autonomous UAV with visual SLAM, 3D Gaussian Splatting reconstruction, and edge-AI systems deployed in the field.">
+<meta name="twitter:image" content="https://lalalachuck.com/media/og/og-1200x630.jpg">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 16 16%27%3E%3Crect width=%2716%27 height=%2716%27 rx=%274%27 fill=%27%237ee787%27/%3E%3C/svg%3E">
-<link rel="stylesheet" href="css/landing.css?v=20260925b">
+<link rel="stylesheet" href="css/landing.css?v=20261217a">
+<noscript><style>
+  .reveal { opacity: 1; transform: none; }
+  .step { opacity: 1; }
+  .step p { max-height: none; opacity: 1; margin-top: 10px; }
+</style></noscript>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "@id": "https://lalalachuck.com/#person",
+  "name": "Jing-Heng (Chuck) Lin",
+  "givenName": "Jing-Heng",
+  "familyName": "Lin",
+  "alternateName": ["Chuck Lin", "Jing Heng Lin", "Jing-Heng Lin"],
+  "jobTitle": "Robotics Perception & 3D Vision Engineer",
+  "description": "Robotics perception and 3D vision engineer (PhD, National Taiwan University, 2026). Builds autonomous and edge-AI systems end to end, from simulation and hardware to daily operation in the field.",
+  "url": "https://lalalachuck.com/",
+  "image": "https://lalalachuck.com/media/og/og-1200x630.jpg",
+  "email": "mailto:chuckmails@gmail.com",
+  "alumniOf": {
+    "@type": "CollegeOrUniversity",
+    "name": "National Taiwan University",
+    "sameAs": "https://www.ntu.edu.tw/"
+  },
+  "sameAs": [
+    "https://www.linkedin.com/in/jing-heng-lin-b0186b202",
+    "https://github.com/chuck00lin",
+    "https://scholar.google.com/citations?user=NOlZI1gAAAAJ",
+    "https://orcid.org/0009-0002-2277-3760"
+  ]
+}
+</script>
 </head>
 <body>
 
@@ -36,6 +84,7 @@
       <p class="eyebrow">Perception for living systems</p>
       <h1>AI systems from the physical world.</h1>
       <p class="sub">During my PhD, I built robotic and computer-vision systems to solve problems in real agricultural fields.</p>
+      <p class="hero-intro">I'm Jing-Heng (Chuck) Lin, a robotics perception and 3D vision engineer (PhD, National Taiwan University, 2026). I build autonomous and edge-AI systems end to end, from simulation and hardware to daily operation in the field.</p>
     </div>
 
     <!-- Orbit concept adapted from Dominik Koch: https://x.com/dominikkoch -->
@@ -161,7 +210,7 @@
 </section>
 
 <!-- ================= CHAPTER C : pest sensing ================= -->
-<section class="chapter chapter-pinned" id="pest" data-steps="2">
+<section class="chapter chapter-pinned" id="pest" data-steps="3">
   <div class="chapter-sticky">
     <i class="spine-fill" aria-hidden="true"></i>
     <div class="chapter-text tcol">
@@ -173,8 +222,12 @@
           <p>targets under 1 mm · scanners that vary from user to user</p>
         </li>
         <li class="step" data-step="1">
-          <h3>A recognition system built to keep iterating</h3>
-          <p>built with cross-domain experts · simple enough to run on site</p>
+          <h3>Loop engineering: a recognition system built to keep improving</h3>
+          <p class="note-long">Took over a half-finished project, traced its early faults, brought in new field data and built an automated loop from data to release. Detection recall rose from 12.6% to 59.7%.</p>
+        </li>
+        <li class="step" data-step="2">
+          <h3>A portable edge-AI device</h3>
+          <p>64 MP camera, Raspberry Pi 5 and Hailo-8L in a folding enclosure. Photo to classified counts in 27 seconds; two units deployed.</p>
         </li>
       </ol>
       <div class="chapter-foot">
@@ -183,9 +236,13 @@
     </div>
     <div class="chapter-visual" id="pestVisual">
       <div class="visual-stack">
-        <img class="vis vis-wide on" data-step="0" data-src="media/pest/tiny_target_story.png?v=20260925b" data-src-narrow="media/pest/tiny_target_story_sm.png?v=20260925b" alt="A sticky-trap scan zoomed down to a one-millimetre insect, and a schematic of the same insect as two different scanners deliver it before it is normalised to one scale" width="1560" height="1340">
+        <img class="vis vis-wide on" data-step="0" data-src="media/pest/tiny_target_story.png?v=20261217a" data-src-narrow="media/pest/tiny_target_story_sm.png?v=20261217a" alt="A sticky-trap scan zoomed down to a one-millimetre insect, and a schematic of the same insect as two different scanners deliver it before it is normalised to one scale" width="1560" height="1340">
         <div class="vis vis-loop" data-step="1">
           <div class="loop-visual" id="loopVisual" aria-label="The project's revision loop: a research ring of dataset, training, evaluation and investigation, with a deployment rail carrying releases out to the stations and their scans back in"></div>
+        </div>
+        <!-- TODO(CEO asset): photo of the portable edge-AI device; replace this placeholder with an <img class="vis vis-wide" data-step="2" ...> -->
+        <div class="vis vis-device" data-step="2">
+          <div class="placeholder-visual" role="img" aria-label="Portable edge-AI pest imaging device (photo coming soon)">device photo</div>
         </div>
       </div>
       <p class="visual-caption" id="pestCaption">real scan above · schematic below</p>
@@ -221,18 +278,18 @@
                 <span><i aria-hidden="true"></i><b>TRACKED VIDEO</b></span>
                 <small>FACE ROI · MULTI-OBJECT TRACKS</small>
               </header>
-              <video id="cowTrackVideo" muted loop playsinline preload="none" poster="media/cattle/track-roi-poster.webp?v=20260925b" aria-label="Cattle faces detected and tracked in a barn video">
-                <source src="media/cattle/track-roi.webm?v=20260925b" type="video/webm">
-                <source src="media/cattle/track-roi.mp4?v=20260925b" type="video/mp4">
+              <video id="cowTrackVideo" muted loop playsinline preload="none" poster="media/cattle/track-roi-poster.webp?v=20261217a" aria-label="Cattle faces detected and tracked in a barn video">
+                <source src="media/cattle/track-roi.webm?v=20261217a" type="video/webm">
+                <source src="media/cattle/track-roi.mp4?v=20261217a" type="video/mp4">
               </video>
             </section>
 
             <div class="cow-feature-stream" aria-hidden="true">
               <span>TRACKED ROI</span>
-              <img class="cow-feature-chip" src="media/cattle/roi-frame-01.webp?v=20260925b" alt="" width="120" height="168" style="--x:38%;--delay:0s">
-              <img class="cow-feature-chip" src="media/cattle/roi-frame-02.webp?v=20260925b" alt="" width="120" height="168" style="--x:46%;--delay:-.72s">
-              <img class="cow-feature-chip" src="media/cattle/roi-frame-03.webp?v=20260925b" alt="" width="120" height="153" style="--x:54%;--delay:-1.44s">
-              <img class="cow-feature-chip" src="media/cattle/roi-frame-04.webp?v=20260925b" alt="" width="120" height="153" style="--x:62%;--delay:-2.16s">
+              <img class="cow-feature-chip" src="media/cattle/roi-frame-01.webp?v=20261217a" alt="" width="120" height="168" style="--x:38%;--delay:0s">
+              <img class="cow-feature-chip" src="media/cattle/roi-frame-02.webp?v=20261217a" alt="" width="120" height="168" style="--x:46%;--delay:-.72s">
+              <img class="cow-feature-chip" src="media/cattle/roi-frame-03.webp?v=20261217a" alt="" width="120" height="153" style="--x:54%;--delay:-1.44s">
+              <img class="cow-feature-chip" src="media/cattle/roi-frame-04.webp?v=20261217a" alt="" width="120" height="153" style="--x:62%;--delay:-2.16s">
             </div>
 
             <section class="cow-embedding-stage" aria-label="512-dimensional cattle face embedding shown as a three-dimensional t-SNE diagnostic projection">
@@ -242,19 +299,19 @@
               <canvas id="cowEmbeddingCanvas" aria-hidden="true"></canvas>
               <div class="cow-id-cards cow-embed-ids" aria-label="Synthetic cattle identity candidates">
                 <article class="cow-id-card" data-cow-id="A-014" style="--i:0">
-                  <img data-id-crop="0" src="media/cattle/roi-frame-01.webp?v=20260925b" alt="" width="120" height="168">
+                  <img data-id-crop="0" src="media/cattle/roi-frame-01.webp?v=20261217a" alt="" width="120" height="168">
                   <span><b>ID A-014</b><small>VOTE · 0.97</small></span>
                 </article>
                 <article class="cow-id-card" data-cow-id="B-087" style="--i:1">
-                  <img data-id-crop="1" src="media/cattle/roi-frame-02.webp?v=20260925b" alt="" width="120" height="168">
+                  <img data-id-crop="1" src="media/cattle/roi-frame-02.webp?v=20261217a" alt="" width="120" height="168">
                   <span><b>ID B-087</b><small>VOTE · 0.95</small></span>
                 </article>
                 <article class="cow-id-card" data-cow-id="C-203" style="--i:2">
-                  <img data-id-crop="2" src="media/cattle/roi-frame-03.webp?v=20260925b" alt="" width="120" height="153">
+                  <img data-id-crop="2" src="media/cattle/roi-frame-03.webp?v=20261217a" alt="" width="120" height="153">
                   <span><b>ID C-203</b><small>VOTE · 0.96</small></span>
                 </article>
                 <article class="cow-id-card" data-cow-id="D-316" style="--i:3">
-                  <img data-id-crop="3" src="media/cattle/roi-frame-04.webp?v=20260925b" alt="" width="120" height="153">
+                  <img data-id-crop="3" src="media/cattle/roi-frame-04.webp?v=20261217a" alt="" width="120" height="153">
                   <span><b>ID D-316</b><small>VOTE · 0.94</small></span>
                 </article>
               </div>
@@ -358,8 +415,10 @@
     <article class="tile reveal"><h3>Ongoing projects</h3>
       <ul class="tile-list">
         <li>Individual-level temporal phenotyping of greenhouse vine crops<small>manuscript in preparation</small></li>
-        <li>Video-to-3DGS reconstruction tool<small>frames → SfM → Gaussian Splatting, CLI + GUI</small></li>
-        <li>Shared visual canvas for coding agents<small>think through a project on one board with an agent</small></li>
+        <li><a href="https://github.com/chuck00lin/gs-recon-tool" target="_blank" rel="noopener">gs-recon-tool</a><small>video to 3D Gaussian Splatting: frames → COLMAP/GLOMAP SfM → LichtFeld Studio, CLI + GUI</small></li>
+        <li><a href="https://github.com/chuck00lin/DraftToPart" target="_blank" rel="noopener">DraftToPart</a><small>describe a part, a coding agent builds it in build123d, a design tree keeps every decision</small></li>
+        <li><a href="https://github.com/chuck00lin/papercrane" target="_blank" rel="noopener">papercrane</a><small>human + agent research workspace: agents run the experiment loop, the manuscript renders from frozen facts</small></li>
+        <li><a href="https://github.com/chuck00lin/canvai" target="_blank" rel="noopener">canvai</a><small>a shared visual canvas where you and a coding agent think through a project together</small></li>
       </ul>
     </article>
     <article class="tile reveal"><h3>Field deployments</h3>
@@ -381,19 +440,22 @@
 <footer class="footer">
   <div>
     <p class="eyebrow">Contact</p>
-    <p class="footer-name">Jing-Heng Lin</p>
+    <p class="footer-name">Jing-Heng (Chuck) Lin</p>
     <p class="footer-links">
-      <a href="https://github.com/chuck00lin" target="_blank" rel="noopener">GitHub</a>
-      <a href="https://orcid.org/0009-0002-2277-3760" target="_blank" rel="noopener">ORCID</a>
+      <a href="mailto:chuckmails@gmail.com">chuckmails@gmail.com</a>
+      <a href="https://www.linkedin.com/in/jing-heng-lin-b0186b202" target="_blank" rel="noopener me">LinkedIn</a>
+      <a href="https://scholar.google.com/citations?user=NOlZI1gAAAAJ" target="_blank" rel="noopener me">Google Scholar</a>
+      <a href="https://github.com/chuck00lin" target="_blank" rel="noopener me">GitHub</a>
+      <a href="https://orcid.org/0009-0002-2277-3760" target="_blank" rel="noopener me">ORCID</a>
       <a href="https://doi.org/10.3389/fpls.2026.1783465" target="_blank" rel="noopener">Latest paper</a>
     </p>
   </div>
-  <p class="fine">© 2026 Jing-Heng Lin · Static site · anonymous usage stats, no cookies.</p>
+  <p class="fine">© 2026 Jing-Heng (Chuck) Lin · Static site · anonymous usage stats, no cookies.</p>
 </footer>
 
-<script src="js/cattle-id.js?v=20260925b"></script>
-<script src="js/landing.js?v=20260925b"></script>
-<script src="js/pestloop.js?v=20260925b"></script>
-<script src="js/pulse.js?v=20260925b" defer></script>
+<script src="js/cattle-id.js?v=20261217a"></script>
+<script src="js/landing.js?v=20261217a"></script>
+<script src="js/pestloop.js?v=20261217a"></script>
+<script src="js/pulse.js?v=20261217a" defer></script>
 </body>
 </html>

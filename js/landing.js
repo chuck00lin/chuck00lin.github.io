@@ -81,11 +81,13 @@
     },
     {
       id: 'pest', hostSel: '.chapter-sticky', pinned: true,
-      stepSel: '.chapter-text .step', bands: [0, 0.5],
+      stepSel: '.chapter-text .step', bands: [0, 1 / 3, 2 / 3],
       vis: '#pestVisual .vis', captionId: 'pestCaption',
       captions: ['real scan above · schematic below',
-                 'edge weight = how often that hand-off actually happened'],
-      onStep: function (i) { if (window.pestLoop) window.pestLoop.setPhase(i >= 1 ? 2 : 0); },
+                 'edge weight = how often that hand-off actually happened',
+                 '64 MP camera · Raspberry Pi 5 · Hailo-8L'],
+      // live only while its own step shows; step 2 (device) hides it, so stop its rAF there
+      onStep: function (i) { if (window.pestLoop) window.pestLoop.setPhase(i === 1 ? 2 : 0); },
     },
     {
       id: 'cattle', hostSel: '.chapter-sticky', pinned: true,
@@ -292,6 +294,7 @@
         if (cap && idx >= 0) cap.textContent = cfg.captions[idx] || '';
       }
       if (cfg.onStep) cfg.onStep(idx);
+      settleAfterStepChange();
       // pulse.js listens; `engaged` is false for the chapters ahead of / behind the viewport, which
       // also get a step assigned on every layout pass and must not count as seen
       document.dispatchEvent(new CustomEvent('journey:step', { detail: { chapter: cfg.id, step: idx, engaged: hostIsEngaged(H) } }));
@@ -453,6 +456,24 @@
   window.addEventListener('load', function () { fitCowMap(); buildJourney(); request(); });
   document.addEventListener('visibilitychange', syncAllMedia);
   function request() { if (!ticking) { ticking = true; requestAnimationFrame(update); } }
+
+  /* A step change opens one note and closes another over .5s (CSS max-height), which moves
+     every dot below them. render() only runs on scroll, so a reader who stops right at the
+     switch would see the rail parked at the pre-animation layout. Keep re-rendering until
+     the notes have settled. (2026-12-17: the six-line pest loop note made this visible.) */
+  var settleUntil = 0, settling = false;
+  function settleAfterStepChange() {
+    settleUntil = performance.now() + 600;
+    if (settling) return;
+    settling = true;
+    // render inside this frame (not via request(), which would add a frame of lag while the
+    // ease-out moves the dots fastest)
+    requestAnimationFrame(function tick() {
+      update();
+      if (performance.now() < settleUntil) requestAnimationFrame(tick);
+      else settling = false;
+    });
+  }
 
   function update() {
     ticking = false;
