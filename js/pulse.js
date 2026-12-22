@@ -3,7 +3,10 @@
  * What is recorded, per visit: a random session id that lives only in this tab's memory,
  * when the visit started, how many seconds the tab was actually visible, the deepest scroll
  * position, viewport size, theme, language, referrer host, which chapter/step was active
- * for how long, which videos actually played, and which page sections were reached.
+ * for how long, which videos actually played, which page sections were reached, which kind
+ * of outbound link was clicked (email, github, paper, scholar, linkedin, orcid, or another
+ * host name), and the short ?from= tag of the link that brought the visitor here
+ * (for example ?from=li-button). Only the tag is kept, never the full address.
  * Nothing is stored in the browser (no cookie, no localStorage), so a returning visitor is
  * simply a new session. The receiver (pulse/src/worker.js) keeps no IP address.
  *
@@ -25,7 +28,9 @@
   var maxScroll = 0;
   var steps = [];           // {c, i, at (s since t0), dur (s)}
   var current = null;       // the open step record
-  var videos = {}, reached = {};
+  var videos = {}, reached = {}, clicks = {};
+  var from = (q.get('from') || '').toLowerCase();
+  if (!/^[a-z0-9][a-z0-9_-]{0,23}$/.test(from)) from = '';
 
   function secs(ms) { return Math.round(ms / 1000); }
   function activeSeconds() { return secs(activeMs + (visibleSince ? Date.now() - visibleSince : 0)); }
@@ -67,6 +72,33 @@
     v.addEventListener('playing', function () { if (!videos[v.id]) { videos[v.id] = 1; dirty = true; } });
   });
 
+  // outbound and email clicks, counted by kind. The address itself is not sent.
+  function linkKind(a) {
+    var href = a.getAttribute('href') || '';
+    if (/^mailto:/i.test(href)) return 'email';
+    var host;
+    try { host = new URL(href, location.href).hostname.replace(/^www\./, ''); } catch (e) { return ''; }
+    if (!host || host === here.replace(/^www\./, '')) return '';
+    if (host === 'github.com') return 'github';
+    if (host === 'doi.org') return 'paper';
+    if (host === 'scholar.google.com') return 'scholar';
+    if (host === 'linkedin.com') return 'linkedin';
+    if (host === 'orcid.org') return 'orcid';
+    return host.slice(0, 24);
+  }
+  function onLinkClick(e) {
+    var a = e.target && e.target.closest ? e.target.closest('a[href]') : null;
+    if (!a) return;
+    var kind = linkKind(a);
+    if (!kind) return;
+    if (!(kind in clicks) && Object.keys(clicks).length >= 8) return;
+    clicks[kind] = Math.min(99, (clicks[kind] || 0) + 1);
+    dirty = true;
+    flush(true);       // a mailto link never hides the page, so send now
+  }
+  document.addEventListener('click', onLinkClick, true);
+  document.addEventListener('auxclick', onLinkClick, true);   // middle click opens a new tab
+
   function onScroll() {
     var doc = document.documentElement;
     var max = Math.max(1, doc.scrollHeight - doc.clientHeight);
@@ -83,7 +115,8 @@
       vp: window.innerWidth + 'x' + window.innerHeight,
       reduced: window.matchMedia('(prefers-reduced-motion: reduce)').matches,
       theme: document.documentElement.getAttribute('data-theme') || '',
-      lang: navigator.language || '', ref: refHost(), path: location.pathname,
+      lang: navigator.language || '', ref: refHost(), from: from, path: location.pathname,
+      clicks: clicks,
       steps: list, videos: Object.keys(videos), reached: Object.keys(reached),
     });
   }
