@@ -87,7 +87,10 @@
                  'edge weight = how often that hand-off actually happened',
                  '64 MP camera · Raspberry Pi 5 · Hailo-8L'],
       // live only while its own step shows; step 2 (device) hides it, so stop its rAF there
-      onStep: function (i) { if (window.pestLoop) window.pestLoop.setPhase(i === 1 ? 2 : 0); },
+      onStep: function (i) {
+        if (window.pestLoop) window.pestLoop.setPhase(i === 1 ? 2 : 0);
+        if (window.pestDevice) window.pestDevice.setActive(i === 2);
+      },
     },
     {
       id: 'cattle', hostSel: '.chapter-sticky', pinned: true,
@@ -380,7 +383,8 @@
           if (stations[i].kind === 'step' && stations[i].host === H) idx = stations[i].stepIdx;
         }
         applyChapterStep(H, idx === -1 ? 0 : idx);
-        if (H.cfg.pinned) scrubVisuals(H, hostProgress(H, k, t));
+        // reduced motion lays every step out at once (landing.css), so nothing may be scrubbed away there
+        if (H.cfg.pinned && !reduced) scrubVisuals(H, hostProgress(H, k, t));
       }
     });
   }
