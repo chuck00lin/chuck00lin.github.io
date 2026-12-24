@@ -204,6 +204,16 @@
     return y >= start - 1 && y <= end + 1;
   }
 
+  /* Videos follow what can be seen, not the pin: a few pixels past the end of a chapter its picture still fills the
+     screen, and pausing it there looked like the page had frozen. The two margins add up to less than the one
+     viewport between chapters, so neighbours never decode at the same time. */
+  function mediaInView(H) {
+    if (!H.cfg.pinned) return hostIsEngaged(H);
+    var y = window.scrollY || window.pageYOffset, start = H.sec.offsetTop;
+    var end = start + Math.max(0, H.sec.offsetHeight - H.height);
+    return y >= start - 0.34 * H.height && y <= end + 0.62 * H.height;
+  }
+
   /* `preload=none` is important for the long landing page, but Safari and some
      Chromium builds do not always resume a source when preload is changed and
      play() is called in the same frame. Keep an explicit intent on the element
@@ -253,7 +263,7 @@
   function syncMedia(H) {
     var cfg = H.cfg;
     if (!cfg.videos) return;
-    var canPlay = !reduced && document.visibilityState === 'visible' && hostIsEngaged(H);
+    var canPlay = !reduced && document.visibilityState === 'visible' && mediaInView(H);
     Object.keys(cfg.videos).forEach(function (key) {
       var v = document.getElementById(cfg.videos[key]);
       if (!v) return;
@@ -328,24 +338,20 @@
      picture: the active visual rises slowly through its band, and at the boundary the next
      one rises in from below while the old one continues up and fades. All of it is a pure
      function of scroll position, so it reverses when the user scrolls back. */
-  var HANDOFF = 0.18;   // half-width of the swap, in step units (the swap spans ~36% of a band)
+  /* 2026-12-25: the swap itself is no longer scrubbed. Tied to the scroll position, a reader who stopped near a
+     boundary was left looking at two half-transparent visuals. Now the visual always belongs to exactly one step and
+     the change plays out in time (CSS, ~.3s); only the slow rise within a band still follows the scroll. */
   function scrubVisuals(H, u) {
     var n = H.visEls.length;
     if (!n) return;
-    var phone = narrowMQ.matches;
-    var slide = phone ? 28 : 48, drift = phone ? 14 : 30;
+    var drift = narrowMQ.matches ? 14 : 30, shown = clamp(Math.floor(u), 0, n - 1);
     for (var j = 0; j < n; j++) {
       var el = H.visEls[j];
       if (!el) continue;
-      var d = u - j;
-      var inn = j === 0 ? 1 : clamp((d + HANDOFF) / (2 * HANDOFF), 0, 1);
-      var out = j === n - 1 ? 1 : clamp((j + 1 + HANDOFF - u) / (2 * HANDOFF), 0, 1);
-      var o = inn * out;
-      // never below its rest position once fully in, so it cannot ride down onto the caption
-      var yPx = (1 - inn) * slide - (1 - out) * slide - clamp(d, 0, 1) * drift;
-      el.style.opacity = o.toFixed(3);
-      el.style.transform = 'translate3d(0,' + yPx.toFixed(1) + 'px,0)';
-      el.style.visibility = o > 0.005 ? '' : 'hidden';
+      var on = j === shown;
+      el.style.opacity = on ? '1' : '0';
+      el.style.visibility = on ? '' : 'hidden';
+      if (on) el.style.transform = 'translate3d(0,' + (-clamp(u - j, 0, 1) * drift).toFixed(1) + 'px,0)';
     }
   }
 

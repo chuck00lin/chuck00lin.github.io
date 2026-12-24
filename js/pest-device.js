@@ -20,7 +20,7 @@
   'use strict';
   var host = document.getElementById('deviceVisual');
   if (!host) return;
-  var BASE = 'media/pest/device/', VER = '?v=20261225a';
+  var BASE = 'media/pest/device/', VER = '?v=20261225c';
   var THREE_URL = new URL('vendor/three-0.170.0/three.module.min.js', document.baseURI).href;
   var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   var caption = document.getElementById('pestCaption');
@@ -28,13 +28,13 @@
   RUN.total = RUN.gnat + RUN.thrips + RUN.whitefly;
 
   var BEATS = [
-    { tab: 'Device', dur: 5.5, cap: '64 MP camera · Raspberry Pi 5 · Hailo-8L' },
-    { tab: 'Inside', dur: 10, cap: 'enclosure from the original CAD · the body folds to 26 mm', short: 'the body folds to 26 mm' },
-    { tab: 'Light path', dur: 10, cap: 'ray-traced from the CAD · measured on the device: corners at 88% of centre brightness', short: 'light path, ray-traced from the CAD' },
-    { tab: 'Detect', dur: 13.5, cap: 'a run recorded on the device: ' + RUN.total + ' insects in 27 s, played faster here', short: 'recorded on the device · ' + RUN.total + ' in 27 s' },
+    { tab: 'Device', dur: 2.6, cap: '64 MP camera · Raspberry Pi 5 · Hailo-8L' },
+    { tab: 'Inside', dur: 5.8, cap: 'enclosure from the original CAD · the body folds to 26 mm', short: 'the body folds to 26 mm' },
+    { tab: 'Light path', dur: 5.6, cap: 'ray-traced from the CAD · measured on the device: corners at 88% of centre brightness', short: 'LED → diffuser → trap → camera' },
+    { tab: 'Detect', dur: 9.4, cap: 'a run recorded on the device: ' + RUN.total + ' insects in 27 s, played faster here', short: 'recorded on the device · ' + RUN.total + ' in 27 s' },
   ];
   var LABELS = [
-    { side: 'R', g: 'screen', at: [8, 112, 238], t: '7″ touchscreen', s: 'capture · detect · count' },
+    { side: 'R', g: 'screen', at: [8, 112, 238], t: '7″\u00a0touchscreen', s: 'capture · detect · count' },
     { side: 'L', g: 'peg', at: [222, 150, 214], t: 'Raspberry Pi 5 + Hailo-8L', s: 'runs the detector on site' },
     { side: 'R', g: 'peg', at: [8, 170, 214], t: 'Battery', s: '4 × 21700 · 72 Wh' },
     { side: 'L', g: 'peg', at: [126, 101, 201], t: '64 MP camera', s: 'looks down through the lid' },
@@ -273,7 +273,7 @@
   }
   /* seconds into beat 3 -> what the screen shows. Stage lengths keep the run's own proportions. */
   function uiState(s) {
-    var A = 1.7, B = A + 1.9, C = B + .8, D = C + 4.6;          // press capture, photo in, press detect, done
+    var A = .8, B = A + 1.1, C = B + .5, D = C + 3.1;          // press capture, photo in, press detect, done
     var n = RUN.tiles[0] * RUN.tiles[1];
     if (s < A) return { press: 0, img: 0, tile: 0, done: 0, msg: 'Slide a sticky trap in and press Capture', sec: '0.0', bar: 0 };
     if (s < B) { var u = (s - A) / (B - A); return { press: 1, img: 0, tile: 0, done: 0, msg: u < .7 ? 'Capturing 64 MP photo…' : 'Finding the sticky trap…', sec: (9.1 * u).toFixed(1), bar: Math.round(u * 30) / 100 }; }
@@ -399,24 +399,23 @@
   function shot(b, u) {
     /* az 0 = the side with the switch and charging port; +az turns to the viewer's right */
     if (b === 0) return { az: mix(-34, 22, ease(u)), el: 27, y: 118, x: 0, z: 0, h: 372, w: 372, E: 0, cut: 0 };
-    if (b === 1) return compact ? { az: mix(30, 44, ease(u)), el: 16, y: MID, x: 0, z: 0, h: 330, w: 650, E: 1, cut: 0 }
-                                : { az: mix(-24, 18, ease(u)), el: 23, y: MID - 2, x: 0, z: 0, h: 700, w: 700, E: 1, cut: 0 };
+    if (b === 1) return { az: mix(-24, 18, ease(u)), el: 23, y: MID - 2, x: 0, z: 0, h: compact ? 610 : 700, w: compact ? 300 : 700, E: 1, cut: 0 };
     if (b === 2) return { az: mix(-80, -68, ease(u)), el: 7, y: 124, x: 0, z: 0, h: 300, w: compact ? 300 : 470, E: 0, cut: 1 };
-    var end = ease(((reduced ? 1 : u) * BEATS[3].dur - 9.7) / 1.4);      // the count is in: make room for the enlarged patch
-    return compact ? { az: 0, el: 70, y: 244, x: 21.5, z: mix(-25, 57, end), h: mix(106, 70, end), w: mix(180, 100, end), E: 0, cut: 0 }
+    var end = ease(((reduced ? 1 : u) * BEATS[3].dur - 6.2) / 1.1);      // the count is in: make room for the enlarged patch
+    return compact ? { az: 0, el: mix(70, 66, end), y: 244, x: 21.5, z: mix(-25, 12, end), h: mix(106, 172, end), w: 172, E: 0, cut: 0 }
                    : { az: 0, el: mix(70, 66, end), y: 244, x: 21.5, z: mix(-25, 9, end), h: mix(130, 172, end), w: 200, E: 0, cut: 0 };
   }
   function resize() {
     if (!ready) return;
     var b = host.getBoundingClientRect(), w = Math.round(b.width), h = Math.round(b.height); if (!w || !h) return;
-    W = w; H = h; compact = w < 560; host.classList.toggle('is-compact', compact);
+    W = w; H = h; compact = w < 560 || h < 360; host.classList.toggle('is-compact', compact); host.classList.toggle('is-short', h < 200);
     R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2)); R.setSize(W, H, false);
     cam.aspect = W / H; cam.updateProjectionMatrix(); svg.setAttribute('viewBox', '0 0 ' + W + ' ' + H);
   }
 
   var v3 = null;
   function layoutLabels(alpha) {
-    var on = alpha > .02 && !compact;
+    var on = alpha > .02 && (!compact || beat === 1 && H > 240);
     LABELS.forEach(function (l) { var v = l.beat === beat ? '' : 'none'; l.el.style.display = l.line.style.display = l.dot.style.display = v; });
     labelsBox.style.opacity = svg.style.opacity = on ? alpha : 0; if (!on) return;
     v3 = v3 || new T.Vector3();
@@ -427,21 +426,20 @@
         l.px = (v3.x + 1) / 2 * W; l.py = (1 - v3.y) / 2 * H;
       });
       list.sort(function (a, b) { return a.py - b.py; });
-      var gap = 58, top = 26, bottom = H - 74, y = -1e9;
+      var gap = compact ? 38 : 58, top = compact ? 18 : 26, bottom = H - (compact ? 52 : 74), y = -1e9;
       list.forEach(function (l) { l.y = y = Math.max(l.py, y + gap, top); });
       var over = list[list.length - 1].y - bottom; if (over > 0) for (var i = list.length - 1, lim = bottom; i >= 0; i--, lim -= gap) list[i].y = Math.min(list[i].y, lim);
       list.forEach(function (l) {
-        var wide = l.el.offsetWidth || 170, x = side === 'L' ? Math.max(8, W * .02) : W - wide - Math.max(8, W * .02);
-        l.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (l.y - 19).toFixed(1) + 'px)';
-        var ex = side === 'L' ? x + wide + 10 : x - 10, kx = side === 'L' ? ex + 22 : ex - 22;
+        var wide = l.el.offsetWidth || 170, pad = compact ? 0 : Math.max(8, W * .02), x = side === 'L' ? pad : W - wide - pad, arm = compact ? 5 : 10;
+        l.el.style.transform = 'translate(' + x.toFixed(1) + 'px,' + (l.y - (compact ? l.el.offsetHeight / 2 : 19)).toFixed(1) + 'px)';
+        var ex = side === 'L' ? x + wide + arm : x - arm, kx = side === 'L' ? ex + arm * 2.2 : ex - arm * 2.2;
         l.line.setAttribute('points', ex.toFixed(1) + ',' + l.y.toFixed(1) + ' ' + kx.toFixed(1) + ',' + l.y.toFixed(1) + ' ' + l.px.toFixed(1) + ',' + l.py.toFixed(1));
         l.dot.setAttribute('cx', l.px.toFixed(1)); l.dot.setAttribute('cy', l.py.toFixed(1));
       });
     });
   }
 
-  /* on a phone there is no room for labels: name the layers one by one in the caption instead */
-  var ORDER = [0, 1, 2, 3, 4, 5, 6, 7], said = '';
+  var said = '';
   function say(t) { if (active && caption && t !== said) { said = t; caption.textContent = t; } }
 
   /* one patch of the result at full resolution, lifted off the picture: the device's own boxes, classes and scores */
@@ -470,8 +468,7 @@
 
     /* layers lift one after another, top first */
     Object.keys(LIFT).forEach(function (g) { var d = 1 - LIFT[g] / 400; groups[g].position.z = LIFT[g] * ease(clamp((E - d * .22) / (1 - .22), 0, 1)); });
-    stage.rotation.z = compact ? -Math.PI / 2 * ease(E) : 0; stage.position.set(compact ? -MID * ease(E) : 0, 0, 0);
-    ground.visible = !(compact && E > .02); ground.material.opacity = (document.documentElement.getAttribute('data-theme') === 'light' ? .34 : .9) * (1 - .6 * cur.L);
+    ground.material.opacity = (document.documentElement.getAttribute('data-theme') === 'light' ? .34 : .9) * (1 - .6 * cur.L);
 
     /* section: sweep the cut to the middle of the box, then show the cut faces */
     plane.constant = cut > .001 ? mix(128, 0, ease(cut)) : 1e5;
@@ -485,22 +482,22 @@
     rays.set(d, now);
 
     /* the screen idles on the finished result except while the run is replayed */
-    var st = beat === 3 ? uiState(reduced ? 99 : s - .4) : uiState(99); ui.paint(st); photo.visible = !!st.img; popOut(beat === 3 && st.done === 1 ? ease((s - 9.7) / 1.1) : 0); photo.material.uniforms.tile.value = st.tile;
+    var st = beat === 3 ? uiState(reduced ? 99 : s - .4) : uiState(99); ui.paint(st); photo.visible = !!st.img; popOut(beat === 3 && st.done === 1 ? ease((s - 6.2) / .9) : 0); photo.material.uniforms.tile.value = st.tile;
 
     /* frame it */
     var f = Math.tan(cam.fov * Math.PI / 360), room = compact ? .86 : .9;
     var dist = Math.max(cur.h / 2 / f, cur.w / 2 / (f * cam.aspect)) / room;
     var az = (cur.az + drag.yaw) * Math.PI / 180, el = cur.el * Math.PI / 180;
-    var cy = compact ? mix(cur.y, 0, ease(E)) : cur.y;
+    var cy = cur.y;
     cam.near = Math.min(50, dist * .25); cam.far = dist + 3000; cam.updateProjectionMatrix();
     cam.position.set(cur.x + Math.sin(az) * Math.cos(el) * dist, cy + Math.sin(el) * dist, cur.z + Math.cos(az) * Math.cos(el) * dist);
     cam.lookAt(cur.x, cy, cur.z);
-    cam.setViewOffset(W, H, 0, compact ? H * .07 : H * .035, W, H);     // leave room for the tabs
+    cam.setViewOffset(W, H, 0, compact ? H * .045 : H * .035, W, H);     // leave room for the tabs
     scene.updateMatrixWorld(); R.render(scene, cam);
     layoutLabels(beat === 1 ? clamp((E - .86) / .12, 0, 1) : beat === 2 ? clamp((d - .5) / .4, 0, 1) : 0);
 
     tabs.forEach(function (e, i) { e.classList.toggle('on', i === beat); e.firstChild.style.transform = 'scaleX(' + (i === beat && !held && !reduced ? u.toFixed(3) : i === beat ? 1 : 0) + ')'; });
-    if (compact && beat === 1 && E > .8) { var n = ORDER[Math.min(ORDER.length - 1, Math.floor(clamp((s - 1.4) / (b.dur - 1.8), 0, .999) * ORDER.length))]; say(LABELS[n].t + ' · ' + LABELS[n].s); } else say(compact && b.short || b.cap);
+    say(compact && b.short || b.cap);
     host.setAttribute('data-beat', beat);
   }
 
@@ -546,7 +543,7 @@
   }
   var near = new IntersectionObserver(function (es) { if (es.some(function (e) { return e.isIntersecting; })) { near.disconnect(); load(); } }, { rootMargin: '100% 0px' });
   near.observe(document.getElementById('pest') || host);
-  new ResizeObserver(function () { resize(); if (ready && active) paint(true); }).observe(host);
+  new ResizeObserver(function () { requestAnimationFrame(function () { resize(); if (ready && active && !raf) paint(true); }); }).observe(host);
   new MutationObserver(theme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
   document.addEventListener('visibilitychange', start);
 

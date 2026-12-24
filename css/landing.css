@@ -291,9 +291,9 @@ ol, ul { padding: 0; list-style: none; }
 .autonomy-frame {
   position: absolute; inset: 0; margin: 0; opacity: 0; pointer-events: none;
   display: grid; place-items: center;
-  transform: none; transition: opacity .12s linear, transform .12s linear;  /* scrubbed, see .vis */
+  transform: none; transition: opacity .14s linear, visibility 0s linear .14s, transform .12s linear;  /* see .vis */
 }
-.autonomy-frame.active { opacity: 1; pointer-events: auto; transform: none; z-index: 2; }
+.autonomy-frame.active { opacity: 1; pointer-events: auto; transform: none; z-index: 2; transition: opacity .3s var(--ease), visibility 0s, transform .12s linear; }
 /* The element box is sized to the picture (auto + max-*) rather than to the column,
    which is what lets the matte below sit at exactly equal width on all four sides. */
 .autonomy-frame > video {
@@ -398,12 +398,12 @@ ol, ul { padding: 0; list-style: none; }
 .vis {
   position: absolute; inset: 0; margin: auto; height: 100%; width: auto; max-width: 100%;
   object-fit: contain; opacity: 0; transform: none;
-  /* landing.js drives opacity/transform from the scroll position (scrubVisuals); the short
-     linear transition only smooths the ~100px jumps of a notched mouse wheel */
-  transition: opacity .12s linear, transform .12s linear;
+  /* landing.js picks the one visible step (scrubVisuals); the swap is timed: the old visual leaves fast, the new one
+     fades in over it. The transform is the slow scroll-linked rise, smoothed for notched mouse wheels. */
+  transition: opacity .14s linear, visibility 0s linear .14s, transform .12s linear;
   filter: drop-shadow(0 30px 40px rgba(0,0,0,.35));
 }
-.vis.on { opacity: 1; transform: none; }
+.vis.on { opacity: 1; transform: none; transition: opacity .3s var(--ease), visibility 0s, transform .12s linear; }
 .vis-photo { border-radius: 18px; }
 .vis-growth { display: grid; gap: 10px; align-content: center; width: 100%; }
 /* same matte as chapter 01: box hugs the picture, then an equal border on every side */
@@ -777,6 +777,11 @@ ol, ul { padding: 0; list-style: none; }
 .dv-tab:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .is-compact .dv-tabs { gap: 4px; bottom: 0; }
 .is-compact .dv-tab { font-size: .68rem; padding: 7px 10px; }
+.is-compact .dv-label { white-space: normal; max-width: 92px; line-height: 1.15; }
+.is-compact .dv-label b { font-size: .72rem; }
+.is-compact .dv-label span { display: none; }
+.is-compact .dv-lines circle { r: 2px; }
+.is-short .dv-tabs { left: auto; right: 4px; transform: none; }
 .is-failed::after {
   content: "64 MP camera · Raspberry Pi 5 · Hailo-8L"; position: absolute; inset: 0; display: grid; place-items: center;
   font-family: var(--mono); font-size: .8rem; color: var(--muted);
@@ -1069,6 +1074,21 @@ ol, ul { padding: 0; list-style: none; }
   .bento { grid-template-columns: 1fr; } .tile.span-2 { grid-column: auto; }
   .stats { flex-wrap: wrap; gap: 16px; }
   .footer { flex-direction: column; align-items: flex-start; }
+}
+
+/* Stacked layout: the device explains itself, so its note gives the room back to the model. */
+@media (max-width: 960px) { .step p.note-wide { display: none; } }
+/* Phone: the pinned area is 100svh whatever Safari's toolbar does, but the short-screen rules below follow the live
+   viewport height. Collapsing the toolbar used to switch them off and squeeze this chapter's visual to ~60px, so the
+   pest chapter keeps the tight copy at every phone height. */
+@media (max-width: 560px) {
+  #pest .chapter-sticky { gap: 8px; padding: calc(90px + env(safe-area-inset-top)) 14px 12px calc(var(--spine-x) + 22px); }
+  #pest .chapter-title { font-size: clamp(1.18rem, 4.8vw, 1.5rem); line-height: 1.06; }
+  #pest .eyebrow { margin-bottom: 6px; font-size: .8rem; }
+  #pest .steps { margin-top: 10px; gap: 6px; }
+  #pest .step h3 { font-size: .94rem; line-height: 1.18; }
+  #pest .step.active p { margin-top: 6px; font-size: .76rem; line-height: 1.38; }
+  #pest .visual-caption { margin-top: 4px; font-size: .66rem; }
 }
 
 @media (max-width: 960px) and (max-height: 700px) {
